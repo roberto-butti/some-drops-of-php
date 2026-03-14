@@ -1,14 +1,18 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://drops-of-php.hi-folks.dev/",
+
   integrations: [
     starlight({
-      title: "Some drops of PHP",
+      title: {
+        en: "Some drops of PHP",
+      },
+      defaultLocale: 'en',
       logo: {
         src: "./src/assets/some-drops-of-php-logo.png",
       },
@@ -30,13 +34,13 @@ export default defineConfig({
           },
         },
       ],
-      customCss: ["./src/styles/tailwind.css", "./src/styles/custom.css"],
+      customCss: ["./src/styles/global.css", "./src/styles/custom.css"],
       editLink: {
         baseUrl: "https://github.com/roberto-butti/some-drops-of-php/edit/main",
       },
-      social: {
-        github: "https://github.com/roberto-butti/some-drops-of-php",
-      },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/roberto-butti/some-drops-of-php' },
+      ],
       sidebar: [
         {
           label: "📔 (0) Intro",
@@ -111,9 +115,9 @@ export default defineConfig({
         },
       ],
     }),
-    tailwind({
-      // Disable the default base styles:
-      applyBaseStyles: false,
-    }),
   ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });
